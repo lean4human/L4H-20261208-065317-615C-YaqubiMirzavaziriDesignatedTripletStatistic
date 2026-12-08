@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-065317-615C-YaqubiMirzavaziriDesignatedTripletStatistic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $j\\ge1$ and $n\\ge0$, let $T$ be the set of ordered $(3j+1)$-tuples of partitions with designated summands of total size $3n+2$. Give a natural-valued statistic $s$ on these tuples whose three residue classes modulo $3$ have equal cardinality. The authors ask for an explicit bijection on Young diagrams if possible. In this formulation, give a bijection $R:T\\to T$ that takes each residue class to the next: $R^3(x)=x$ and $s(Rx)\\equiv s(x)+1\\pmod 3$ for every $x\\in T$.",
+          "title": "Yaqubi–Mirzavaziri Problem 6.5 on a modulo-three statistic for tuples of partitions with designated summands",
+          "value": "The rotation witnesses the factor of three by arranging the marked tuples into orbits with one tuple from each residue class. It also handles tuples fixed by the paper’s rotation of the first 3j components."
+        },
+        "zh": {
+          "statement": "对任意整数 $j\\ge1$、$n\\ge0$，令 $T$ 为总大小 $3n+2$ 的有序 $(3j+1)$ 元标记分拆组所成的集合。给出自然数值统计量 $s$，使其模 $3$ 的三个剩余类具有相同基数。原作者希望尽可能给出杨图上的显式双射。本题要求给出双射 $R:T\\to T$，依次把每个剩余类送到下一个，即对所有 $x\\in T$ 都有 $R^3(x)=x$ 及 $s(Rx)\\equiv s(x)+1\\pmod 3$。",
+          "title": "Yaqubi–Mirzavaziri 问题 6.5：标记分拆元组的模三统计量",
+          "value": "旋转把标记分拆元组分成三元轨道，每条轨道恰含三个剩余类各一个元素，从而解释计数中的因子 3。该构造也涵盖原文旋转前 3j 个分量时的固定元组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "§6, Problem 6.5, p. 20. Marked partitions and ordered tuples in §2 and Definition 2.1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Andrews, Lewis and Lovejoy introduced partitions with designated summands. Yaqubi and Mirzavaziri prove the numerical congruence in Theorem 3.3 and use block rotation and the single-component pd-rank in Proposition 5.4 and Corollary 5.5. They ask for a statistic on the full set of tuples in Problem 6.5. Robert X. J. Hao’s Lemma 3.1 gives the single-component quintuple bijection, building on Chen, Ji, Jin and Shen’s splitting of a marked partition. TrureTuring’s pinned development uses Hao’s decomposition on the last component and rotates its three auxiliary diagrams with the earlier triples. The cited Lean theorem verifies the resulting statistic and permutation over the whole requested range.",
+        "revision": "b70842d828139ef343d48d9b7a5a623085688b53",
+        "sha256": "5cef1212690977e805328f0db2aa6a12fc953abf82ae6a4e53424a8b4a83ec75"
+      },
+      "state": "preparing",
+      "target_digest": "a21b7f4a4c11e75de9a8032deed1d6309dd923ad925d93365f982b51c5c7dbcf"
+    }
+  }
 }
