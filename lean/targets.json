@@ -24,6 +24,30 @@
           "value": "旋转把标记分拆元组分成三元轨道，每条轨道恰含三个剩余类各一个元素，从而解释计数中的因子 3。该构造也涵盖原文旋转前 3j 个分量时的固定元组。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest case is j = 1 and n = 0, so k = 4 and total size is 2. A component may be empty and a singleton row-length block has one choice.",
+        "correspondence": {
+          "conclusion": "For each admissible j and n there are a natural-valued statistic and a permutation with cube equal to the identity. The permutation increases the statistic by one in ZMod 3, and all pairs of residue fibers have equal cardinality.",
+          "correspondence": "The Finsupp antidiagonal implements the total-size constraint and preserves ordered coordinates. The finite residue subtypes represent precisely the three classes. A unit-shift cube-identity permutation is the cyclic realization specified by the manuscript.",
+          "definitions": "A marked partition chooses an actual occurrence independently for every positive size present. A supported size vector of sum 3n+2 indexes a dependent product of marked partitions in the prescribed order.",
+          "hypotheses": "Take arbitrary natural numbers j and n with 1 ≤ j. Then k = 3j+1 runs through exactly the positive integers congruent to one modulo three with k ≥ 4. The total size is 3n+2.",
+          "reviewer": "site-review-c4WSK__fHcCwsKfGdngOvIwD_55b0CpFLoSdpYJ-4D4",
+          "scope": "This covers both the first instance k = 4 and all larger admissible k. Higher powers of three, odd-part tuples and a general tuple crank are separate questions.",
+          "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri pose Problem 6.5 in §6, p. 20 of arXiv:2611.05623v2. The paper prefers an explicit Young-diagram bijection. The frozen manuscript spells out a cyclic form of that request. The k = 4 case is included. https://arxiv.org/html/2611.05623v2#S6.Thmtheorem5"
+        },
+        "dependencies": "The frozen target uses Mathlib partitions, finitely supported antidiagonals, modular arithmetic and natural cardinality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Natural j, n and statistic values, ordered marked partitions, and the three residues in ZMod 3.",
+        "evidence": {
+          "audit_sha256": "55041aff048c207f7d9c1706a41a72ff03a55368a71210eb71f9f037dcf13d97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c820b756ce270792074077d186f6ac5e85ce0d0980fc61d167e83f0737aaa09"
+        },
+        "nonvacuity": "Place the one-row partition of 3n+2 in the first component and the empty partition in each other component. This gives a tuple for every parameter choice. In the first case there are 18 tuples: 4 × 3 with one nonempty component and 6 with two unit components.",
+        "preparer": "site-publication-b70842d828139ef343d48d9b7a5a623085688b53",
+        "reviewer": "site-review-c4WSK__fHcCwsKfGdngOvIwD_55b0CpFLoSdpYJ-4D4",
+        "source_sha256": "5cef1212690977e805328f0db2aa6a12fc953abf82ae6a4e53424a8b4a83ec75",
+        "target_digest": "a21b7f4a4c11e75de9a8032deed1d6309dd923ad925d93365f982b51c5c7dbcf"
+      },
       "source": {
         "authors": [
           "Daniel Yaqubi",
@@ -35,7 +59,7 @@
         "revision": "b70842d828139ef343d48d9b7a5a623085688b53",
         "sha256": "5cef1212690977e805328f0db2aa6a12fc953abf82ae6a4e53424a8b4a83ec75"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a21b7f4a4c11e75de9a8032deed1d6309dd923ad925d93365f982b51c5c7dbcf"
     }
   }
