@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In each component, choose one actual occurrence for each positive part size present.",
+      "id": "marked-occurrences",
+      "lean_fragment": "def DesignatedTriplet.MarkedPartition (n : ℕ) :=\n  Σ p : n.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $j\\ge1$ and $n\\ge0$, let $T$ be the set of ordered $(3j+1)$-tuples of partitions with designated summands of total size $3n+2$.",
+      "id": "tuple-and-progression",
+      "lean_fragment": "∀ j n : ℕ, 1 ≤ j →\n    let T := DesignatedTriplet.MarkedTuple (3 * j + 1) (3 * n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a natural-valued statistic $s$ on these tuples whose three residue classes modulo $3$ have equal cardinality.",
+      "id": "statistic-and-equal-fibers",
+      "lean_fragment": "∀ a b : ZMod 3,\n        Nat.card {x : T // (statistic x : ZMod 3) = a} =\n        Nat.card {x : T // (statistic x : ZMod 3) = b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In this formulation, give a bijection",
+      "id": "cyclic-bijection",
+      "lean_fragment": "∃ (statistic : T → ℕ) (rotate : Equiv.Perm T),\n      (∀ x, rotate (rotate (rotate x)) = x) ∧\n      (∀ x, (statistic (rotate x) : ZMod 3) = (statistic x : ZMod 3) + 1) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b70842d828139ef343d48d9b7a5a623085688b53",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the full parameter range and requests a cyclic bijection realizing the three classes. The fixed construction decomposes the last diagram and rotates its three movable parts with the earlier triples. Each orbit contains one element of each residue.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Problem 6.5. Robert X. J. Hao gave the quintuple decomposition for one marked partition. TrureTuring formalized the uniform column statistic and rotation. https://arxiv.org/html/2611.05623v2#S6.Thmtheorem5 https://arxiv.org/html/2103.02135v1#S3.Thmthm1 https://github.com/the-omega-institute/trureturing/blob/d49d568a7ca457829398abfb5c1d430377f275e1/D5/S3/Combinatorics/Partitions/DesignatedSummandRotation/YaqubiMirzavaziriThreeCycle.lean#L659-L725",
+      "motivation": "Theorem 3.3 proves the numerical divisibility. Proposition 5.4 and Corollary 5.5 reduce the block-rotation fixed tuples to the known single-component pd-rank case. Problem 6.5 asks for one statistic on every tuple in the progression.",
+      "statement": "For every $j\\ge1$ and $n\\ge0$, let $T$ be the set of ordered $(3j+1)$-tuples of partitions with designated summands of total size $3n+2$. Give a natural-valued statistic $s$ on these tuples whose three residue classes modulo $3$ have equal cardinality. The authors ask for an explicit bijection on Young diagrams if possible. In this formulation, give a bijection $R:T\\to T$ that takes each residue class to the next: $R^3(x)=x$ and $s(Rx)\\equiv s(x)+1\\pmod 3$ for every $x\\in T$.",
+      "title": "Yaqubi–Mirzavaziri Problem 6.5 on a modulo-three statistic for tuples of partitions with designated summands"
+    },
+    "zh": {
+      "contribution": "冻结目标保留原题的完整参数范围，并用循环双射实现三个等势剩余类。固定构造分解末分量，把所得三个可移动杨图与前面各组三元组一起旋转。每条轨道恰含三个剩余类各一个元素。",
+      "credit": "Daniel Yaqubi 与 Madjid Mirzavaziri 提出问题 6.5。Robert X. J. Hao 给出了单个标记分拆的五元组分解。TrureTuring 形式化了统一的列权统计量和旋转。 https://arxiv.org/html/2611.05623v2#S6.Thmtheorem5 https://arxiv.org/html/2103.02135v1#S3.Thmthm1 https://github.com/the-omega-institute/trureturing/blob/d49d568a7ca457829398abfb5c1d430377f275e1/D5/S3/Combinatorics/Partitions/DesignatedSummandRotation/YaqubiMirzavaziriThreeCycle.lean#L659-L725",
+      "motivation": "定理 3.3 已证明计数可被三整除。命题 5.4 与推论 5.5 把分组旋转的固定元组归约到单分拆的 pd-rank。问题 6.5 要求适用于整个进程中所有元组的一个统计量。",
+      "statement": "对任意整数 $j\\ge1$、$n\\ge0$，令 $T$ 为总大小 $3n+2$ 的有序 $(3j+1)$ 元标记分拆组所成的集合。给出自然数值统计量 $s$，使其模 $3$ 的三个剩余类具有相同基数。原作者希望尽可能给出杨图上的显式双射。本题要求给出双射 $R:T\\to T$，依次把每个剩余类送到下一个，即对所有 $x\\in T$ 都有 $R^3(x)=x$ 及 $s(Rx)\\equiv s(x)+1\\pmod 3$。",
+      "title": "Yaqubi–Mirzavaziri 问题 6.5：标记分拆元组的模三统计量"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-065317-615C-YaqubiMirzavaziriDesignatedTripletStatistic",
+  "review_scope": {
+    "boundary_cases": "The smallest case is j = 1 and n = 0, so k = 4 and total size is 2. A component may be empty and a singleton row-length block has one choice.",
+    "correspondence": {
+      "conclusion": "For each admissible j and n there are a natural-valued statistic and a permutation with cube equal to the identity. The permutation increases the statistic by one in ZMod 3, and all pairs of residue fibers have equal cardinality.",
+      "correspondence": "The Finsupp antidiagonal implements the total-size constraint and preserves ordered coordinates. The finite residue subtypes represent precisely the three classes. A unit-shift cube-identity permutation is the cyclic realization specified by the manuscript.",
+      "definitions": "A marked partition chooses an actual occurrence independently for every positive size present. A supported size vector of sum 3n+2 indexes a dependent product of marked partitions in the prescribed order.",
+      "hypotheses": "Take arbitrary natural numbers j and n with 1 ≤ j. Then k = 3j+1 runs through exactly the positive integers congruent to one modulo three with k ≥ 4. The total size is 3n+2.",
+      "reviewer": "site-review-c4WSK__fHcCwsKfGdngOvIwD_55b0CpFLoSdpYJ-4D4",
+      "scope": "This covers both the first instance k = 4 and all larger admissible k. Higher powers of three, odd-part tuples and a general tuple crank are separate questions.",
+      "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri pose Problem 6.5 in §6, p. 20 of arXiv:2611.05623v2. The paper prefers an explicit Young-diagram bijection. The frozen manuscript spells out a cyclic form of that request. The k = 4 case is included. https://arxiv.org/html/2611.05623v2#S6.Thmtheorem5"
+    },
+    "dependencies": "The frozen target uses Mathlib partitions, finitely supported antidiagonals, modular arithmetic and natural cardinality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Natural j, n and statistic values, ordered marked partitions, and the three residues in ZMod 3.",
+    "nonvacuity": "Place the one-row partition of 3n+2 in the first component and the empty partition in each other component. This gives a tuple for every parameter choice. In the first case there are 18 tuples: 4 × 3 with one nonempty component and 6 with two unit components.",
+    "preparer": "site-publication-b70842d828139ef343d48d9b7a5a623085688b53",
+    "reviewer": "site-review-c4WSK__fHcCwsKfGdngOvIwD_55b0CpFLoSdpYJ-4D4",
+    "source_sha256": "5cef1212690977e805328f0db2aa6a12fc953abf82ae6a4e53424a8b4a83ec75",
+    "target_digest": "a21b7f4a4c11e75de9a8032deed1d6309dd923ad925d93365f982b51c5c7dbcf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "§6, Problem 6.5, p. 20. Marked partitions and ordered tuples in §2 and Definition 2.1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Andrews, Lewis and Lovejoy introduced partitions with designated summands. Yaqubi and Mirzavaziri prove the numerical congruence in Theorem 3.3 and use block rotation and the single-component pd-rank in Proposition 5.4 and Corollary 5.5. They ask for a statistic on the full set of tuples in Problem 6.5. Robert X. J. Hao’s Lemma 3.1 gives the single-component quintuple bijection, building on Chen, Ji, Jin and Shen’s splitting of a marked partition. TrureTuring’s pinned development uses Hao’s decomposition on the last component and rotates its three auxiliary diagrams with the earlier triples. The cited Lean theorem verifies the resulting statistic and permutation over the whole requested range.",
+    "revision": "b70842d828139ef343d48d9b7a5a623085688b53",
+    "sha256": "5cef1212690977e805328f0db2aa6a12fc953abf82ae6a4e53424a8b4a83ec75"
+  },
+  "source_digest": "5cef1212690977e805328f0db2aa6a12fc953abf82ae6a4e53424a8b4a83ec75",
+  "sources": {
+    "README.md": {
+      "sha256": "5cef1212690977e805328f0db2aa6a12fc953abf82ae6a4e53424a8b4a83ec75"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.GenFun\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Data.ZMod.Basic\n\n/- The marked-partition and tuple definitions are adapted from TrureTuring\n(Apache-2.0), D5/S3/Combinatorics/Partitions/DesignatedSummands.lean at\nd49d568a7ca457829398abfb5c1d430377f275e1. Their names are localized below. -/\n\n/-- One choice of an actual occurrence for each distinct part size. -/\ndef DesignatedTriplet.MarkedPartition (n : ℕ) :=\n  Σ p : n.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)\n\n/-- Ordered marked partitions whose component sizes sum to `n`. -/\ndef DesignatedTriplet.MarkedTuple (k n : ℕ) :=\n  Σ sizes : (Finset.range k).finsuppAntidiag n,\n    (i : Finset.range k) → DesignatedTriplet.MarkedPartition (sizes.1 i.1)\n\n/-- Yaqubi–Mirzavaziri Problem 6.5 in the paper's range, with a cyclic\nbijection advancing the natural-valued statistic by one modulo three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ j n : ℕ, 1 ≤ j →\n    let T := DesignatedTriplet.MarkedTuple (3 * j + 1) (3 * n + 2)\n    ∃ (statistic : T → ℕ) (rotate : Equiv.Perm T),\n      (∀ x, rotate (rotate (rotate x)) = x) ∧\n      (∀ x, (statistic (rotate x) : ZMod 3) = (statistic x : ZMod 3) + 1) ∧\n      ∀ a b : ZMod 3,\n        Nat.card {x : T // (statistic x : ZMod 3) = a} =\n        Nat.card {x : T // (statistic x : ZMod 3) = b}\n",
+    "state": "preparing",
+    "target_digest": "a21b7f4a4c11e75de9a8032deed1d6309dd923ad925d93365f982b51c5c7dbcf"
+  },
+  "target_id": "proposition"
+}

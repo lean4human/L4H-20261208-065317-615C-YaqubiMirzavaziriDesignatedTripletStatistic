@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest case is j = 1 and n = 0, so k = 4 and total size is 2. A component may be empty and a singleton row-length block has one choice.",
+      "clause": "marked-occurrences",
+      "conclusion": "A dependent product makes the choices independent for the different positive part sizes.",
+      "definitions": "The partition already has positive parts. The index type Fin (p.parts.count i.1) distinguishes the actual instances among rows of equal length.",
+      "dependencies": "The frozen target uses Mathlib partitions, finitely supported antidiagonals, modular arithmetic and natural cardinality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Only sizes present in the selected partition have a marking coordinate.",
+      "nonvacuity": "Place the one-row partition of 3n+2 in the first component and the empty partition in each other component. This gives a tuple for every parameter choice. In the first case there are 18 tuples: 4 × 3 with one nonempty component and 6 with two unit components.",
+      "quantifiers": "For each partition of the component size and each part size in its support, choose one occurrence.",
+      "scope_and_credit": "The paper credits Andrews, Lewis and Lovejoy for designated partitions. Section 2 and Definition 2.1 use the same marked rows. https://arxiv.org/html/2611.05623v2#S2.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest case is j = 1 and n = 0, so k = 4 and total size is 2. A component may be empty and a singleton row-length block has one choice.",
+      "clause": "tuple-and-progression",
+      "conclusion": "The statistic and action take the entire ordered marked tuple type of the specified weight as their domain.",
+      "definitions": "A marked partition chooses an actual occurrence independently for every positive size present. A supported size vector of sum 3n+2 indexes a dependent product of marked partitions in the prescribed order.",
+      "dependencies": "The frozen target uses Mathlib partitions, finitely supported antidiagonals, modular arithmetic and natural cardinality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Take arbitrary natural numbers j and n with 1 ≤ j. Then k = 3j+1 runs through exactly the positive integers congruent to one modulo three with k ≥ 4. The total size is 3n+2.",
+      "nonvacuity": "Place the one-row partition of 3n+2 in the first component and the empty partition in each other component. This gives a tuple for every parameter choice. In the first case there are 18 tuples: 4 × 3 with one nonempty component and 6 with two unit components.",
+      "quantifiers": "The statement quantifies universally over natural j and n, including all admissible tuple lengths and total sizes.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri pose Problem 6.5 in §6, p. 20 of arXiv:2611.05623v2. The paper prefers an explicit Young-diagram bijection. The frozen manuscript spells out a cyclic form of that request. The k = 4 case is included. https://arxiv.org/html/2611.05623v2#S6.Thmtheorem5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest case is j = 1 and n = 0, so k = 4 and total size is 2. A component may be empty and a singleton row-length block has one choice.",
+      "clause": "statistic-and-equal-fibers",
+      "conclusion": "Every pair of residue classes has equal cardinality. The positive total size admits a tuple and the shift carries it into every class.",
+      "definitions": "ZMod 3 has exactly three residues. Nat.card is applied to each finite subtype selected by equality of the cast statistic with its residue.",
+      "dependencies": "The frozen target uses Mathlib partitions, finitely supported antidiagonals, modular arithmetic and natural cardinality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The carrier is finite since its size vectors, partitions and occurrence choices are all finite.",
+      "nonvacuity": "Place the one-row partition of 3n+2 in the first component and the empty partition in each other component. This gives a tuple for every parameter choice. In the first case there are 18 tuples: 4 × 3 with one nonempty component and 6 with two unit components.",
+      "quantifiers": "There is one natural-valued statistic for each parameter pair. Every pair a and b of residues is quantified.",
+      "scope_and_credit": "Problem 6.5 requests equal classes across the entire tuple carrier. The fixed upstream theorem gives a natural statistic from column weights. https://github.com/the-omega-institute/trureturing/blob/d49d568a7ca457829398abfb5c1d430377f275e1/D5/S3/Combinatorics/Partitions/DesignatedSummandRotation/YaqubiMirzavaziriThreeCycle.lean#L659-L725",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest case is j = 1 and n = 0, so k = 4 and total size is 2. A component may be empty and a singleton row-length block has one choice.",
+      "clause": "cyclic-bijection",
+      "conclusion": "The unit shift forces three distinct elements in an orbit, and the cube law returns the tuple to its starting point.",
+      "definitions": "Equiv.Perm is a bijection of the same marked tuple carrier. The shift is addition of one in ZMod 3.",
+      "dependencies": "The frozen target uses Mathlib partitions, finitely supported antidiagonals, modular arithmetic and natural cardinality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The frozen formulation requests a cyclic witness for the explicit diagram bijection preferred in the paper.",
+      "nonvacuity": "Place the one-row partition of 3n+2 in the first component and the empty partition in each other component. This gives a tuple for every parameter choice. In the first case there are 18 tuples: 4 × 3 with one nonempty component and 6 with two unit components.",
+      "quantifiers": "One permutation is supplied together with the statistic for every pair j and n. Its cube and shift laws hold for each tuple.",
+      "scope_and_credit": "Hao’s single-component quintuple gives the movable auxiliary diagrams. The pinned TrureTuring construction rotates those diagrams with the earlier marked triples. https://arxiv.org/html/2103.02135v1#S3.Thmthm1 https://github.com/the-omega-institute/trureturing/blob/d49d568a7ca457829398abfb5c1d430377f275e1/D5/S3/Combinatorics/Partitions/DesignatedSummandRotation/YaqubiMirzavaziriThreeCycle.lean#L659-L725",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c820b756ce270792074077d186f6ac5e85ce0d0980fc61d167e83f0737aaa09",
+  "repository": "lean4human/L4H-20261208-065317-615C-YaqubiMirzavaziriDesignatedTripletStatistic",
+  "reviewer_operation": "site-review-c4WSK__fHcCwsKfGdngOvIwD_55b0CpFLoSdpYJ-4D4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the occurrence-level marks, ordered tuples and original parameter range, the uniform residue-fiber assertion, and the cyclic witness explicitly stated in the frozen manuscript. The paper’s preferred Young-diagram construction is realized by the pinned rotation. The two authors and Problem 6.5 are verified against both preprint versions, with the production citations fixed at v2.",
+  "source_digest": "5cef1212690977e805328f0db2aa6a12fc953abf82ae6a4e53424a8b4a83ec75",
+  "target_id": "proposition"
+}
